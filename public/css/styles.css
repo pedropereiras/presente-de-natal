@@ -1,0 +1,490 @@
+/* =========================================================================
+   styles.css — Presente de Natal ASCII
+   Mobile-first (100dvh, áreas de toque generosas), paleta noturna
+   sofisticada + dourado quente + papel creme no cartão.
+   ========================================================================= */
+
+:root {
+  --night-0: #04070f;
+  --night-1: #0a1330;
+  --night-2: #122452;
+  --gold: #f6c667;
+  --gold-soft: #ffe6ae;
+  --pine: #38b46a;
+  --berry: #e05252;
+  --cream: #fdf5e6;
+  --ink: #33291d;
+  --text: #eaf1ff;
+  --text-dim: rgba(234, 241, 255, 0.66);
+
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --r-lg: 22px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;                 /* a experiência inteira cabe na tela */
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 50% -10%, #17305f 0%, transparent 60%),
+    linear-gradient(180deg, var(--night-1) 0%, var(--night-0) 55%, #060a17 100%);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+input { user-select: text; }
+
+/* ------------------------------ cena ------------------------------ */
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;               /* arrasto da árvore sem competir com scroll */
+  z-index: 1;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(115% 85% at 50% 45%, transparent 55%, rgba(3, 6, 14, 0.55) 100%);
+}
+
+/* ------------------------------ telas ------------------------------ */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-t) + 14px) 18px calc(var(--safe-b) + 16px);
+}
+
+.is-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(6px);
+}
+/* Sai de fato do fluxo (espaço liberado) — usado nos botões da barra inferior. */
+.is-gone { display: none !important; }
+.screen, .overlay, .toast, .hint-bar { transition: opacity .5s ease, transform .5s ease, visibility .5s; }
+
+/* ------------------------------ boas-vindas ------------------------------ */
+
+.welcome { align-items: center; justify-content: center; text-align: center; }
+
+.welcome-inner {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .9;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 9vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .5);
+}
+.title em { font-style: italic; color: var(--gold-soft); }
+
+.ascii-art {
+  margin: 4px 0 2px;
+  font-family: var(--mono);
+  font-size: clamp(9px, 2.6vw, 12px);
+  line-height: 1.05;
+  letter-spacing: .06em;
+  text-align: left;
+  white-space: pre;
+  filter: drop-shadow(0 0 12px rgba(56, 180, 106, .45));
+}
+.a-green { color: var(--pine); }
+.a-brown { color: #a9744a; }
+
+.welcome-form { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+
+.welcome-form label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: left;
+}
+
+#welcomeForm input {
+  width: 100%;
+  padding: 15px 16px;
+  font-size: 17px;                  /* 16px+ evita zoom automático no iOS */
+  font-family: var(--sans);
+  color: var(--text);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 16px;
+  outline: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+#welcomeForm input::placeholder { color: rgba(234, 241, 255, .38); }
+#welcomeForm input:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, .1);
+  box-shadow: 0 0 0 4px rgba(246, 198, 103, .16);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--gold-soft);
+  text-align: left;
+}
+
+.footnote { margin: 4px 0 0; font-size: 12.5px; color: var(--text-dim); }
+
+/* ------------------------------ botões ------------------------------ */
+
+.btn {
+  font-family: var(--sans);
+  font-weight: 650;
+  font-size: 16px;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 26px;
+  min-height: 52px;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+.btn-gold {
+  color: #3a2a0c;
+  background: linear-gradient(180deg, #ffdf9b 0%, var(--gold) 55%, #e9a83f 100%);
+  box-shadow: 0 10px 26px rgba(233, 168, 63, .3), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.btn-gold:hover { filter: brightness(1.05); }
+
+.btn-block { width: 100%; }
+
+.btn-big {
+  width: min(340px, 100%);
+  font-size: 17px;
+  padding: 17px 26px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid rgba(51, 41, 29, .35);
+  min-height: 46px;
+  padding: 11px 24px;
+  font-size: 15px;
+}
+.btn-ghost:hover { background: rgba(51, 41, 29, .07); }
+
+/* ------------------------------ cena principal ------------------------------ */
+
+.stage-screen { pointer-events: none; }
+.stage-screen .topbar,
+.stage-screen .dock,
+.stage-screen .title-band { pointer-events: auto; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: lowercase;
+  color: var(--text-dim);
+}
+.brand-dot { color: var(--gold); }
+
+.person-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--gold-soft);
+  background: rgba(246, 198, 103, .12);
+  border: 1px solid rgba(246, 198, 103, .35);
+  padding: 5px 11px;
+  border-radius: 999px;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.person-tag:empty { display: none; }
+
+.title-band { text-align: center; padding-top: 8px; min-height: 62px; }
+
+.greeting {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(19px, 5.6vw, 34px);
+  letter-spacing: .06em;
+  color: var(--gold-soft);
+  text-shadow: 0 0 24px rgba(246, 198, 103, .35), 0 4px 18px rgba(0, 0, 0, .6);
+  min-height: 1.2em;
+}
+.greeting .caret {
+  display: inline-block;
+  width: .55ch;
+  background: var(--gold);
+  color: transparent;
+  animation: blink .9s steps(1) infinite;
+}
+
+.greeting-sub {
+  margin: 7px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(13px, 3.6vw, 17px);
+  color: var(--text-dim);
+  min-height: 1.2em;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.dock {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  gap: clamp(8px, 3vw, 14px);
+  padding: 8px 10px;
+  background: rgba(8, 16, 38, .55);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.tool {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .07);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform .16s ease, background .25s, border-color .25s, box-shadow .25s;
+}
+.tool svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tool-label { font-size: 8.5px; letter-spacing: .04em; opacity: .7; }
+.tool:active { transform: scale(.92); }
+.tool:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
+.tool[aria-pressed="true"] {
+  background: rgba(246, 198, 103, .2);
+  border-color: var(--gold);
+  color: var(--gold-soft);
+  box-shadow: 0 0 18px rgba(246, 198, 103, .35);
+}
+
+.hint-bar {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: rgba(234, 241, 255, .5);
+  text-align: center;
+}
+
+/* ------------------------------ toast de carinho ------------------------------ */
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 168px);
+  transform: translate(-50%, 8px);
+  width: min(330px, calc(100% - 40px));
+  padding: 13px 17px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--cream);
+  background: rgba(18, 36, 82, .92);
+  border: 1px solid rgba(246, 198, 103, .5);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ------------------------------ cartão ------------------------------ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-t) + 18px) 16px calc(var(--safe-b) + 18px);
+  background: rgba(3, 6, 14, .74);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.card {
+  position: relative;
+  width: min(430px, 100%);
+  max-height: 86dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 34px 26px 26px;
+  text-align: center;
+  color: var(--ink);
+  background:
+    radial-gradient(140% 60% at 50% 0%, #fffaf0 0%, var(--cream) 45%, #f6ecd8 100%);
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .8);
+  transform: rotate(-.4deg);
+  animation: cardIn .55s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: rotate(-3deg) scale(.9); }
+  to { opacity: 1; transform: rotate(-.4deg) scale(1); }
+}
+
+.card-ribbon {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 62px; height: 7px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, var(--berry), var(--gold));
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+}
+
+.card-seal {
+  width: 52px; height: 52px;
+  margin: 0 auto 12px;
+  display: grid; place-items: center;
+  font-size: 22px;
+  color: #fff8e6;
+  background: radial-gradient(circle at 32% 28%, #ffdf9b, #e9a83f 70%);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(233, 168, 63, .5);
+}
+
+.card-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #9a7b4e;
+}
+.card-title {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1.05;
+  color: #7a1f1f;
+}
+.card-rule {
+  width: 74px; height: 2px;
+  margin: 16px auto;
+  background: linear-gradient(90deg, transparent, #c9a24f, transparent);
+}
+.card-message {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(16px, 4.4vw, 18px);
+  line-height: 1.62;
+  white-space: pre-line;
+  text-align: left;
+}
+.card-signature {
+  margin: 20px 0 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16.5px;
+  color: #7a5b33;
+  text-align: right;
+}
+
+/* ------------------------------ acessibilidade ------------------------------ */
+
+@media (min-width: 720px) {
+  .screen { padding-left: 32px; padding-right: 32px; }
+  .card { padding: 40px 40px 32px; }
+}
+
+/* Movimento reduzido: nada de animações automáticas, mas tudo continua útil. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .greeting .caret { animation: none; opacity: 1; }
+}

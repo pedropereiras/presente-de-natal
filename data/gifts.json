@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "_doc": "Edite apenas este arquivo para adicionar ou personalizar pessoas. A chave de cada pessoa (ex.: 'juliana') vira o link /juliana. 'default' é usado quando não há link ou nome não encontrado. 'phrases' são as mini frases de carinho mostradas ao tocar nos enfeites.",
+  "default": {
+    "name": "",
+    "message": "Se você chegou até aqui, é porque Pedro te guarda com muito carinho. Que este Natal te traga paz, abraços e tempo de sobra com quem você ama. Obrigado por fazer parte da minha história.",
+    "signature": "Com carinho, Pedro"
+  },
+  "phrases": [
+    "Você é uma das melhores coisas que aconteceram este ano.",
+    "Que seu Natal seja leve, quente e cheio de gente querida.",
+    "Gratidão por existir e por ser exatamente assim.",
+    "Um abraço apertado, do jeitinho que você gosta.",
+    "Você merece um ano inteiro de coisas boas.",
+    "Obrigado por ouvir, por cuidar e por ficar.",
+    "Que a sua casa seja sempre cheia de riso.",
+    "Você ilumina mais que a árvore inteira.",
+    "Feliz por te ter na minha vida.",
+    "Que todos os seus desejos caprichem em tempo de Natal.",
+    "Você é motivo de festa o ano todo.",
+    "Hoje tem choco quente e conversa boa para você."
+  ],
+  "people": {
+    "juliana": {
+      "name": "Juliana",
+      "message": "Ju, obrigado por cada conversa boa, por cada riso no hora errada e por cuidar de mim sem nem perceber. Voce deixa os dias comuns muito mais bonitos. Que este Natal te devolva um pouco de toda a alegria que voce espalha por ai.",
+      "signature": "Com todo o carinho, seu irmao de sempre"
+    },
+    "Noemi": {
+      "name": "Noemi",
+      "message": "Mae, obrigado por ter sido meu porto seguro em todos os Natal. Por cada receita, cada abraco e cada oracao silenciosa. Voce e a melhor parte de qualquer volta para casa.",
+      "signature": "Com amor, seu filho"
+    },
+    "Caio": {
+      "name": "Caio",
+      "message": "Caio, sou grato por ter te conhecido esse ano, voce é um cara incrivel e espero te levar para esse novo ano. Que 2027 seja cheio de alegrias, corridas e conquistas. Conta comigo Zé!",
+      "signature": "Firmeza, seu parceiro"
+    },
+    "Maylla": {
+      "name": "Maylla",
+      "message": "May, obrigado por cada conversa boa, por cada riso na hora errada e por cuidar de mim sem nem perceber. Voce deixa os dias comuns muito mais bonitos. Que este Natal te devolva um pouco de toda a alegria que voce espalha por ai.",
+      "signature": "Com todo o carinho, seu amigo de sempre"
+    },
+    "Henrique": {
+      "name": "Henrique",
+      "message": "Caio, sou grato por ter te conhecido esse ano, voce é um cara incrivel e espero te levar para esse novo ano. Que 2027 seja cheio de alegrias, muitas calls e conquistas.",
+      "signature": "Firmeza, seu parceiro"
+    },
+    "Jemima": {
+      "name": "Jemima",
+      "message": "Tia, obrigado por ter sido essa mulher cheia de alegria. Por cada repreensão, cada abraco e cada oracao silenciosa. Voce é preciosa e merece tudo de bom, um feliz natal e boa sorte nesse 2027.",
+      "signature": "Com amor, seu filho"
+    }
+  }
+}
